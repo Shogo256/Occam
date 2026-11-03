@@ -22,7 +22,11 @@ podman run --rm occam \
   "120 distinct scaffolds from the CHAMP library, primary amine strictly required, rotatable bonds at most 5, molecular weight under 450."
 ```
 
-Verbatim, trimmed where marked:
+Verbatim, trimmed where marked. The version stamp is the commit as it was
+numbered when this ran; every hash in the history was renumbered on
+2026-11-03 when the author address was corrected, and rewriting the stamp
+inside a block labelled verbatim would make it something the tool never
+printed.
 
 ```
 occam 9696a84b05-dirty at 2026-10-16T11:11:41+09:00

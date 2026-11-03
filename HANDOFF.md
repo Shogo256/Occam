@@ -1667,7 +1667,7 @@ Contraindication 81 had said the same thing in prose and it had not worked.
 
     **Trying to prove it turned up a second hole.** Reproducing 108 to watch
     the boundary fire **did not fire it**, because run6's fixture still held a
-    **string** in `measured_alternatives`. The fixtures sat at `500f4f0` from
+    **string** in `measured_alternatives`. The fixtures sat at `04efba4` from
     2026-10-14, **without the 24 fields the code now writes**
     (`rankability.short_by`, `largest_tie.*`, the whole tie diagnosis). The
     live layer compared **two fields** — `rankability.verdict` and

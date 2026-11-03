@@ -89,7 +89,7 @@ visible; a fixture updated silently hides exactly what it was added to show.
 
 ## Verdicts as recorded
 
-Recorded 2026-10-14 at commit `500f4f0`. Every ordering verdict is measured on
+Recorded 2026-10-14 at commit `04efba4`. Every ordering verdict is measured on
 every survivor, so none of them rests on the sampled-upper-bound assumption.
 
 | run | recommended | survivors | scaffolds | ordering | distinct share |

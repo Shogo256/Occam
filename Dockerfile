@@ -43,7 +43,7 @@
 #
 # WHAT THIS FILE BUILT, SO THE NEXT BUILD HAS SOMETHING TO DIFFER FROM
 #
-#   2026-10-16, from the two digests below, at commit a022276:
+#   2026-10-16, from the two digests below, at commit 2e3d8ec:
 #     image id    sha256:a90a42aee1e9437ee73efa5f6646f11b67753d1b25946778caf064220f28106c
 #     size        633,073,511 bytes (633 MB as podman reports it)
 #

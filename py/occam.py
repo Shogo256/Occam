@@ -583,6 +583,22 @@ def show(spec, notes, library_info=None, declared_phrase=None):
                     requirement["strict"], width):
                 print(line)
 
+    # EXPLORATORY CONDITIONS ARE SHOWN APART FROM THE REQUIREMENTS
+    #
+    # They are not registry requirements and must not read as though they
+    # were: no published source stands behind them, and the frontier cannot
+    # loosen them. Each is printed with its user-given basis and the standing
+    # caveat, so the condition is never on the screen without the reason it is
+    # unvalidated right next to it.
+    for row in knobs_mod.describe_exploratory(spec.get("exploratory") or []):
+        print()
+        print(f"  {'exploratory':{width}} {row['label']} "
+              f"{row['comparator']} {row['value']:g} {row['unit']}")
+        for line in render_mod.wrap(
+                f"{row['caveat']}. basis given: {row['basis']}",
+                indent=width + 2, hanging=width + 2):
+            print(line)
+
     # A KNOB NOBODY NAMED IS STILL SET, AND WAS NOT ON THE SCREEN
     #
     # An unwritten knob takes settings_of(knob)[0], the strictest setting, in
@@ -787,6 +803,16 @@ def main():
         if not request:
             parser.error("give a request as prose, or --spec a file")
         spec, notes = parse(request)
+
+    # User-supplied exploratory conditions (logP, TPSA, ...) arrive only
+    # through --spec, never from prose: the prose parser is deliberately strict
+    # and reads nothing it has no registered setting for. Normalised here so
+    # the record and every downstream pass see the same validated form, and a
+    # malformed one stops now with a reason rather than part-way through a run.
+    try:
+        spec["exploratory"] = knobs_mod.parse_exploratory(spec.get("exploratory"))
+    except knobs_mod.ExploratoryError as error:
+        return stop(str(error))
 
     # The library itself is an input. It had no record and no guard once, and
     # the screen it produced reported the opposite of the right answer. It is
@@ -1022,8 +1048,10 @@ def main():
 
     # An empty population is a stop, not a verdict. sweep.run() raises rather
     # than returning counts of nothing; here it becomes a sentence.
+    exploratory = spec.get("exploratory") or ()
     try:
-        summary = sweep_mod.run(spec["library"], variants, args.limit or None)
+        summary = sweep_mod.run(spec["library"], variants, args.limit or None,
+                                exploratory=exploratory)
     except ValueError as error:
         return stop(str(error))
     rows = [v.report(summary["evaluated"]) for v in variants]
@@ -1043,7 +1071,8 @@ def main():
 
     required = spec["deliverable"].get("distinct_scaffolds", 0)
     result = propose_mod.propose(sweep_report, required, spec["library"],
-                                 args.limit or None, exact=not args.no_exact)
+                                 args.limit or None, exact=not args.no_exact,
+                                 exploratory=exploratory)
     (args.out_dir / "proposal.json").write_text(json.dumps(result, indent=2) + "\n")
 
     print()
@@ -1106,7 +1135,7 @@ def main():
     if result.get("best_reachable") and not survivors:
         alone = sweep_mod.eliminating_conditions(
             spec["library"], result["best_reachable"]["choices"],
-            args.limit or None)
+            args.limit or None, exploratory=exploratory)
         print("\nwhich condition removed everything:")
         for row in alone["alone"]:
             share = (f"{row['share']:.1%}" if row["share"] is not None
@@ -1114,6 +1143,13 @@ def main():
             mark = "  <- removes everything on its own" if not row["keeps"] else ""
             print(f"  {render_mod.prop(row['knob']):<20} "
                   f"{render_mod.reads(row['knob'], row['setting']):<34} "
+                  f"keeps {row['keeps']:,} of {alone['read']:,} ({share}){mark}")
+        for row in alone.get("exploratory_alone", []):
+            share = (f"{row['share']:.1%}" if row["share"] is not None
+                     else "not measured")
+            mark = "  <- removes everything on its own" if not row["keeps"] else ""
+            reads = f"{row['descriptor']} {row['comparator']} {row['value']:g}"
+            print(f"  {'exploratory':<20} {reads:<34} "
                   f"keeps {row['keeps']:,} of {alone['read']:,} ({share}){mark}")
         for line in render_mod.wrap(alone["measured"], indent=2, hanging=4):
             print(line)

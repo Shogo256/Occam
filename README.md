@@ -370,6 +370,43 @@ three conditions are applied, and the output never claims otherwise.
 predicted protonation state and the drawn formal charge were confused with
 each other. Naming one stops the run.
 
+### An exploratory cut-off of your own
+
+The eNTRy rules say nothing about lipophilicity or polar surface area, so
+neither is one of the conditions above. If you want to screen on one anyway —
+to explore, not to assert — you can, but only through the structured form, and
+only labelled as what it is. In a `--spec` file, an `exploratory` list carries
+conditions no published rule here covers:
+
+```json
+"exploratory": [
+  {"descriptor": "logp", "comparator": "<", "value": 3,
+   "basis": "lead-like ceiling; exploratory, no source"}
+]
+```
+
+`descriptor` is `logp` or `tpsa`; `comparator` is a single bound (`<`, `<=`,
+`>`, `>=`); `basis` is your own reason for the cut-off. It is recorded
+verbatim, it is not a citation and is not checked — but it may not be blank,
+because the condition is shown with its basis every time it appears.
+
+What it does, and what it deliberately does not:
+
+- It applies the bound to every specification in the sweep, narrowing the
+  population — nothing more.
+- It is labelled `exploratory`, never dressed as an eNTRy condition. The
+  output prints `user-supplied, no published basis, not validated` wherever it
+  is listed.
+- It is **excluded from the relaxation frontier**. The tool will not propose
+  it, loosen it, or count it among the steps that reach a deliverable — an
+  exploratory bound is yours to set, not a knob the tool turns.
+
+Prose does not take it: the reader stays strict, and a logP written in a
+sentence is left unread rather than guessed at. A range (two bounds) or an OR
+between conditions is refused with a reason, not half-read — changing the
+grammar that way changes what the frontier means, and that is a separate
+piece of work.
+
 ### Asking for a ranked list
 
 You can. The answer addresses it directly:
@@ -447,6 +484,7 @@ nix-shell --run 'python3 -m unittest tests/test_memory_invariant.py tests/test_i
     tests/test_descriptors.py tests/test_folds.py tests/test_smiles.py \
     tests/test_invariants_locked.py tests/test_render.py tests/test_request.py \
     tests/test_no_duplicated_counts.py tests/test_contraindications.py \
+    tests/test_exploratory.py \
     tests/test_prompts.py tests/test_documented_procedures.py'
 nix-shell --run 'cd engine && cargo test --release -- --test-threads=1'
 ```

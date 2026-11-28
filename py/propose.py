@@ -167,7 +167,7 @@ def classify(spec, required, baseline):
 SETS_AT_ONCE = FRONTIER
 
 
-def exact_scaffold_counts(part_dir, rows, limit=None):
+def exact_scaffold_counts(part_dir, rows, limit=None, exploratory=()):
     """Counts distinct scaffolds exactly for several variants, in one pass.
 
     EVERY SET IS LOCAL AND WHAT COMES BACK IS COUNTS
@@ -192,6 +192,11 @@ def exact_scaffold_counts(part_dir, rows, limit=None):
         for text in sweep_mod.iter_library(part_dir, limit):
             mol = smiles_mod.parse(text)
             if mol is None:
+                continue
+            # The same global filter the sweep applied. Without it the exact
+            # recount would be taken over a different population and contradict
+            # the sweep it is meant to confirm.
+            if exploratory and not knobs_mod.exploratory_survives(mol, exploratory):
                 continue
             weight = Descriptors.MolWt(mol)
             rotatable = rdMolDescriptors.CalcNumRotatableBonds(mol)
@@ -228,12 +233,13 @@ def exact_scaffold_counts(part_dir, rows, limit=None):
     return out
 
 
-def exact_scaffold_count(part_dir, choices, limit=None):
+def exact_scaffold_count(part_dir, choices, limit=None, exploratory=()):
     """One variant. The single-row case of exact_scaffold_counts()."""
-    return exact_scaffold_counts(part_dir, [choices], limit)[0]
+    return exact_scaffold_counts(part_dir, [choices], limit, exploratory)[0]
 
 
-def propose(sweep_report, required, part_dir=None, limit=None, exact=True):
+def propose(sweep_report, required, part_dir=None, limit=None, exact=True,
+            exploratory=()):
     baseline = sweep_report["baseline"]
     # A sweep written under an older registry can name a knob that has since
     # been retired. Saying so beats a KeyError from four frames down, and
@@ -361,7 +367,7 @@ def propose(sweep_report, required, part_dir=None, limit=None, exact=True):
         # SETS_AT_ONCE, and a row here is a dict of counts and choices.
         targets = list(wanted.values())
         measurements = exact_scaffold_counts(
-            part_dir, [row["choices"] for row in targets], limit)
+            part_dir, [row["choices"] for row in targets], limit, exploratory)
         for row, measured in zip(targets, measurements):
             row["exact"] = measured
             # The exact pass recounted the survivors too. Keeping the sketch

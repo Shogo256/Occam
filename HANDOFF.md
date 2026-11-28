@@ -76,6 +76,7 @@ spelling appears.
 | 2 | convert the prose contraindications to tests | ten in the queue in section 7, writable and not written |
 | 3 | read ChEMBL by `target_chembl_id` | the hole under targets. Changing from `src_id` reaches it. Mind the CC BY-SA inheritance |
 | 4 | conda-forge packaging | only once there is demand; the container and a clone cover it today |
+| 5 | user-defined conditions | SHIPPED, exploratory half: a request may carry a `exploratory` list in its `--spec` JSON, each a one-bound logP or TPSA condition with a user-stated basis. It is a fourth provenance, fenced from the frontier (see `py/knobs.py`, `EXPLORATORY`), and `tests/test_exploratory.py` asserts the fence. PENDING, the registry/grammar half: ranges (`[lo, hi]`) and disjunction (clause OR clause), which are a change to what the frontier means, not a parser feature. Both reviewer asks (Buehler: exploratory label; Edwards: ranges and independent clauses) land on this one extension; the second half waits on the Imperial collaborators' go-ahead before implementation |
 
 **WITHDRAWN, 2026-10-17: "patent first, before showing anyone."** This section
 used to open with a patent filing as the top priority, on the reasoning that
@@ -195,6 +196,7 @@ nix-shell --run 'python3 -m unittest tests/test_memory_invariant.py tests/test_i
     tests/test_descriptors.py tests/test_folds.py tests/test_smiles.py \
     tests/test_invariants_locked.py tests/test_render.py tests/test_request.py \
     tests/test_no_duplicated_counts.py tests/test_contraindications.py \
+    tests/test_exploratory.py \
     tests/test_prompts.py tests/test_documented_procedures.py' 2>&1 | tee data/work/tests.log
 nix-shell --run 'cd engine && cargo test --release -- --test-threads=1'
 ```
@@ -2308,6 +2310,7 @@ nix-shell --run 'python3 -m unittest tests/test_memory_invariant.py tests/test_i
     tests/test_descriptors.py tests/test_folds.py tests/test_smiles.py \
     tests/test_invariants_locked.py tests/test_render.py tests/test_request.py \
     tests/test_no_duplicated_counts.py tests/test_contraindications.py \
+    tests/test_exploratory.py \
     tests/test_prompts.py tests/test_documented_procedures.py' 2>&1 | tee data/work/tests.log
 nix-shell --run 'cd engine && cargo test --release -- --test-threads=1'
 nix-shell --run 'OCCAM_FACTORS="1 10 100 1000" python3 -m unittest tests/test_memory_invariant.py'

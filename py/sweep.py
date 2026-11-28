@@ -333,9 +333,9 @@ def _merge_sketch(into, registers):
 
 def _run_group(args):
     """One worker: the serial pass over a run of parts. Returns plain data."""
-    paths, choices_list, exact_check = args
+    paths, choices_list, exact_check, exploratory = args
     variants = [Variant(c) for c in choices_list]
-    totals = _run_serial(paths, variants, None, exact_check)
+    totals = _run_serial(paths, variants, None, exact_check, exploratory)
     return (
         totals,
         [(v.survivors, bytes(v.scaffolds.registers),
@@ -344,9 +344,17 @@ def _run_group(args):
     )
 
 
-def _run_serial(paths, variants, limit=None, exact_check=False):
+def _run_serial(paths, variants, limit=None, exact_check=False, exploratory=()):
     """One pass over these files. Returns the counters; the variants carry
-    their own accumulators, as they always did."""
+    their own accumulators, as they always did.
+
+    `exploratory` is a flat, global filter (see knobs.EXPLORATORY): a molecule
+    that fails it is no survivor for ANY variant, so it is counted as read and
+    then skipped before the variant loop. Because it is applied once per
+    molecule and identically to every variant, it changes the population the
+    variants are measured on but no comparison between them -- which is why it
+    never touches the frontier.
+    """
     nitrogen_settings = {s["name"]: s for s in knobs_mod.settings_of("nitrogen")}
     evaluated = unreadable = 0
     exact = set() if exact_check else None
@@ -357,6 +365,8 @@ def _run_serial(paths, variants, limit=None, exact_check=False):
             unreadable += 1
             continue
         evaluated += 1
+        if exploratory and not knobs_mod.exploratory_survives(mol, exploratory):
+            continue
         weight = Descriptors.MolWt(mol)
         rotatable = rdMolDescriptors.CalcNumRotatableBonds(mol)
         # Computed once per molecule, reused by every variant. This is the
@@ -399,12 +409,16 @@ def _run_serial(paths, variants, limit=None, exact_check=False):
     return evaluated, unreadable, exact
 
 
-def run(part_dir, variants, limit=None, exact_check=False, workers=None):
+def run(part_dir, variants, limit=None, exact_check=False, workers=None,
+        exploratory=()):
     """One pass. Every variant is tested against each molecule's properties.
 
     Split across processes when there is more than one part to split and no
     --limit to honour; see the note above _groups() for what had to stay
     order-independent for that to be the same answer.
+
+    `exploratory` is the run's global filter (see knobs.EXPLORATORY); it is
+    the same for every group, so the merge stays deterministic.
     """
     started = time.monotonic()
     paths = library_parts(part_dir)
@@ -412,7 +426,8 @@ def run(part_dir, variants, limit=None, exact_check=False, workers=None):
         workers = int(os.environ.get("OCCAM_WORKERS", "0")) or (os.cpu_count() or 1)
 
     if limit or workers <= 1 or len(paths) <= 1 or not variants:
-        evaluated, unreadable, exact = _run_serial(paths, variants, limit, exact_check)
+        evaluated, unreadable, exact = _run_serial(paths, variants, limit,
+                                                   exact_check, exploratory)
     else:
         groups = _groups(paths, workers)
         choices_list = [v.choices for v in variants]
@@ -423,7 +438,7 @@ def run(part_dir, variants, limit=None, exact_check=False, workers=None):
             # deterministic rather than merely correct.
             results = list(pool.map(
                 _run_group,
-                [(g, choices_list, exact_check) for g in groups]))
+                [(g, choices_list, exact_check, exploratory) for g in groups]))
         for (ev, un, ex), per_variant in results:
             evaluated += ev
             unreadable += un
@@ -534,7 +549,7 @@ if __name__ == "__main__":
     main()
 
 
-def eliminating_conditions(part_dir, choices, limit=None):
+def eliminating_conditions(part_dir, choices, limit=None, exploratory=()):
     """When nothing survives, which condition removed everything?
 
     WHY THIS EXISTS, AND WHY IT RUNS ONLY ON A ZERO
@@ -562,6 +577,13 @@ def eliminating_conditions(part_dir, choices, limit=None):
     variant = Variant(choices)
     nitrogen = {s["name"]: s for s in knobs_mod.settings_of("nitrogen")}
     counts = {"nitrogen": 0, "rotatable": 0, "weight": 0}
+    # Exploratory conditions are measured alone in the same pass, so that if an
+    # exploratory bound is the thing removing everything a reader sees it here
+    # too. They are kept in their own list, not mixed into the knob rows: a
+    # knob has a strict-to-loose ladder a reader can be told to move along, and
+    # an exploratory bound does not.
+    exp = list(exploratory)
+    exp_counts = [0] * len(exp)
     read = 0
     for text in iter_library(part_dir, limit):
         mol = smiles_mod.parse(text)
@@ -574,6 +596,9 @@ def eliminating_conditions(part_dir, choices, limit=None):
             counts["rotatable"] += 1
         if Descriptors.MolWt(mol) < variant.mw_limit:
             counts["weight"] += 1
+        for j, cond in enumerate(exp):
+            if knobs_mod.exploratory_survives(mol, [cond]):
+                exp_counts[j] += 1
     return {
         "read": read,
         "alone": [{"knob": knob,
@@ -581,6 +606,14 @@ def eliminating_conditions(part_dir, choices, limit=None):
                    "keeps": counts[knob],
                    "share": round(counts[knob] / read, 4) if read else None}
                   for knob in knobs_mod.ORDER if knob in counts],
+        "exploratory_alone": [
+            {"descriptor": cond["descriptor"],
+             "comparator": cond["comparator"],
+             "value": cond["value"],
+             "basis": cond["basis"],
+             "keeps": exp_counts[j],
+             "share": round(exp_counts[j] / read, 4) if read else None}
+            for j, cond in enumerate(exp)],
         "measured": "each condition applied by itself, over one pass of the "
                     "library. A condition keeping 0 on its own removes "
                     "everything whatever the others do.",

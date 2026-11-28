@@ -447,6 +447,7 @@ nix-shell --run 'python3 -m unittest tests/test_memory_invariant.py tests/test_i
     tests/test_descriptors.py tests/test_folds.py tests/test_smiles.py \
     tests/test_invariants_locked.py tests/test_render.py tests/test_request.py \
     tests/test_no_duplicated_counts.py tests/test_contraindications.py \
+    tests/test_exploratory.py \
     tests/test_prompts.py tests/test_documented_procedures.py'
 nix-shell --run 'cd engine && cargo test --release -- --test-threads=1'
 ```

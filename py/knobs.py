@@ -20,11 +20,27 @@ Anything that would be a new chemical claim is marked `unjustified` and must
 never be proposed. The point of the registry is that a proposal can be audited
 by reading one line: either a paper says it, or it is a number being moved.
 
+There is a fourth provenance, `exploratory`, and it is not one of the three
+above: it is a condition the user supplies that no published rule here covers,
+a logP or TPSA cut-off chosen to explore rather than to assert. It is NEVER
+produced by a proposal -- only read from a request -- and two things keep it
+from contaminating the audit the three provenances above exist to support.
+It is not a knob: it has no strict-to-loose ladder here, so it never enters
+strictness(), the relaxation count, enumerate_variants() or the frontier, and
+nothing can loosen it because there is no looser setting of it to move to. And
+it applies to every specification in a run equally, as a flat filter on the
+population, so it changes no comparison between variants. The output lists it
+under its own label with the user's stated basis -- which is not a citation
+and is not checked -- so the one-line audit of the published/relaxation
+frontier stays intact. Its definition lives below, at EXPLORATORY.
+
 Nothing here encodes medicinal chemistry judgement. "Widen to secondary amines
 because they are also basic" is a claim about chemistry that this project
 cannot verify, so it appears only where a published rule already covers it.
 """
 
+import math
+import operator
 import sys
 from pathlib import Path
 
@@ -32,6 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "py"))
 
 from rdkit import Chem  # noqa: E402
+from rdkit.Chem import Descriptors, rdMolDescriptors  # noqa: E402
 
 PUBLISHED = "published"
 RELAXATION = "relaxation"
@@ -332,8 +349,157 @@ def strictness(knob, name):
     return [s["name"] for s in settings_of(knob)].index(name)
 
 
+# A FOURTH PROVENANCE, FOR CONDITIONS THE USER SUPPLIES AND NO PAPER COVERS
+#
+# published / relaxation / unjustified are the whole of what a PROPOSAL may
+# draw on, and they all describe the eNTRy registry above, whose settings sit
+# in a strict-to-loose order so a relaxation is one step along it. `exploratory`
+# is none of those: it is read from a request, never emitted, and it is fenced
+# from the frontier by construction (it is not a knob; it applies to every
+# specification equally). The module docstring states the contract; this is
+# the machinery.
+#
+# One bound per condition. Ranges ([lo, hi]) and disjunction (clause OR clause)
+# are a SEPARATE change to the knob grammar and to what the frontier means, and
+# parse_exploratory() refuses a two-bound or multi-field condition with a
+# pointer to that work rather than half-implementing it here.
+EXPLORATORY = "exploratory"
+
+_COMPARATORS = {
+    "<": operator.lt,
+    "<=": operator.le,
+    ">": operator.gt,
+    ">=": operator.ge,
+}
+
+# The descriptors a user may put an exploratory bound on. Deliberately small:
+# each is a single RDKit call with a stable definition, and each is a quantity
+# the eNTRy registry does NOT already own. Molecular weight is a knob, so it is
+# not here -- a weight bound goes through the registry, where it is a
+# relaxation with a provenance, not through this. The two Buehler (Reymond
+# group) named, logP and TPSA, are exactly these.
+EXPLORATORY_DESCRIPTORS = {
+    "logp": {
+        "label": "calculated logP (Crippen/RDKit MolLogP)",
+        "unit": "logP",
+        "compute": lambda mol: Descriptors.MolLogP(mol),
+    },
+    "tpsa": {
+        "label": "topological polar surface area (RDKit CalcTPSA)",
+        "unit": "A^2",
+        "compute": lambda mol: rdMolDescriptors.CalcTPSA(mol),
+    },
+}
+
+_EXPLORATORY_CAVEAT = ("user-supplied, no published basis, not validated; "
+                       "applied to every specification and excluded from the "
+                       "relaxation frontier")
+
+
+class ExploratoryError(ValueError):
+    """A supplied exploratory condition cannot be read. Raised, not guessed
+    around -- the same discipline the prose parser follows: nothing is
+    rounded, defaulted or redirected to a field it did not name."""
+
+
+def parse_exploratory(raw):
+    """Normalise a spec's user-supplied exploratory conditions.
+
+    Returns a list of {descriptor, comparator, value, basis}. Raises
+    ExploratoryError on anything it cannot read, naming what is allowed. An
+    absent field is no conditions, not an error.
+    """
+    if raw in (None, ""):
+        return []
+    if not isinstance(raw, list):
+        raise ExploratoryError(
+            "the 'exploratory' field must be a list of conditions, each an "
+            "object with descriptor, comparator, value and basis.")
+    out = []
+    for i, item in enumerate(raw):
+        where = f"exploratory condition {i + 1}"
+        if not isinstance(item, dict):
+            raise ExploratoryError(
+                f"{where} must be an object, not {type(item).__name__}.")
+        extra = set(item) - {"descriptor", "comparator", "value", "basis"}
+        if extra:
+            raise ExploratoryError(
+                f"{where} has unexpected field(s) {sorted(extra)}. A single "
+                f"bound is exactly descriptor, comparator, value, basis. A "
+                f"range is two bounds and disjunction is OR between clauses; "
+                f"both are a separate change that is not implemented, so "
+                f"neither is accepted in half-form here.")
+        descriptor = item.get("descriptor")
+        if descriptor not in EXPLORATORY_DESCRIPTORS:
+            raise ExploratoryError(
+                f"{where}: {descriptor!r} is not a descriptor an exploratory "
+                f"bound can be put on. Available: "
+                f"{sorted(EXPLORATORY_DESCRIPTORS)}. Molecular weight is a "
+                f"registry knob, not an exploratory descriptor.")
+        comparator = item.get("comparator")
+        if comparator not in _COMPARATORS:
+            raise ExploratoryError(
+                f"{where}: comparator {comparator!r} is not one of "
+                f"{sorted(_COMPARATORS)}. One bound only.")
+        value = item.get("value")
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ExploratoryError(
+                f"{where}: value must be a number, got {value!r}.")
+        if not math.isfinite(value):
+            raise ExploratoryError(
+                f"{where}: value must be finite, got {value!r}.")
+        basis = item.get("basis")
+        if not isinstance(basis, str) or not basis.strip():
+            raise ExploratoryError(
+                f"{where}: a non-empty 'basis' is required. It is the user's "
+                f"own stated reason for the bound, recorded verbatim and shown "
+                f"with every mention of the condition. It is NOT a citation "
+                f"and is not checked -- but the audit line must never be "
+                f"blank, which is the whole point of the label.")
+        out.append({"descriptor": descriptor, "comparator": comparator,
+                    "value": float(value), "basis": basis.strip()})
+    return out
+
+
+def exploratory_survives(mol, conditions):
+    """True if `mol` passes every exploratory condition (a conjunction).
+
+    Empty conditions pass everything. Each condition is one bound on one
+    descriptor, combined with AND -- the same way the registry knobs are.
+    (OR between conditions is the disjunction change, and is not here.)
+    """
+    for cond in conditions:
+        value = EXPLORATORY_DESCRIPTORS[cond["descriptor"]]["compute"](mol)
+        if not _COMPARATORS[cond["comparator"]](value, cond["value"]):
+            return False
+    return True
+
+
+def describe_exploratory(conditions):
+    """Rows for the output and the record: each condition with its label and
+    the standing caveat, so it is never shown without it."""
+    rows = []
+    for cond in conditions:
+        body = EXPLORATORY_DESCRIPTORS[cond["descriptor"]]
+        rows.append({
+            "descriptor": cond["descriptor"],
+            "label": body["label"],
+            "comparator": cond["comparator"],
+            "value": cond["value"],
+            "unit": body["unit"],
+            "basis": cond["basis"],
+            "provenance": EXPLORATORY,
+            "caveat": _EXPLORATORY_CAVEAT,
+        })
+    return rows
+
+
 def describe():
-    out = {"knobs": {}, "blocked": BLOCKED}
+    out = {"knobs": {}, "blocked": BLOCKED,
+           "exploratory_descriptors": {
+               name: {"label": body["label"], "unit": body["unit"],
+                      "provenance": EXPLORATORY}
+               for name, body in EXPLORATORY_DESCRIPTORS.items()}}
     for knob, body in KNOBS.items():
         out["knobs"][knob] = {
             "question": body["question"],

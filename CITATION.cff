@@ -8,5 +8,6 @@ authors:
     given-names: "Shogo"
     orcid: "https://orcid.org/0009-0009-0925-561X"
 version: "0.2.0"
+date-released: "2026-12-04"
 license: "AGPL-3.0-only"
 repository-code: "https://github.com/Shogo256/Occam"

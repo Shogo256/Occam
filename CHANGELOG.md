@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-04
 
 Occam is now offered under the AGPL-3.0 (AGPL-3.0-only) or a commercial
 license, in place of Apache-2.0. COMMERCIAL.md says who needs the commercial

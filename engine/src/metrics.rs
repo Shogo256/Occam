@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Peak RSS reporting.
 //!
 //! Reads the kernel's high-water mark once, after the loop has finished, so

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """What a screen of this specification would and would not establish.
 
 Two measurements that used to sit inside the candidate pipeline, where they

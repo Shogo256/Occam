@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Does the permeability model survive a change of chemical space?
 
 CHAMP is 1,132 azide probes: every molecule carries an azide, and two

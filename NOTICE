@@ -1,19 +1,36 @@
 Occam
-Copyright 2026 Shogo Toda
+Copyright (c) 2026 Shogo Toda (Ackermann Computing)
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not
-use this work except in compliance with the License. You may obtain a copy of
-the License at http://www.apache.org/licenses/LICENSE-2.0
+Occam is available under either of two licenses:
 
-WHY THIS LICENCE
+  - the GNU Affero General Public License, version 3 only (AGPL-3.0-only;
+    see LICENSE); or
+  - a commercial license from Shogo Toda (see COMMERCIAL.md).
 
-Apache-2.0 carries an explicit patent grant. This project is published rather
-than filed, and the grant is how that decision is stated in a form that binds:
-every contributor licenses their patent claims to every user, and the author
-cannot later use a patent to stop anyone from running this.
+Version 0.1.0 and everything published before 0.2.0 -- every commit up to and
+including 53ba1ab2ce907bed693edfd0dd182b0441dfcbc2 -- was released under the
+Apache License, Version 2.0, and stays available under it. Later versions are
+not.
 
-The vendored copy of KeepOut under third_party/keepout/ is the same licence
-and the same author, so nothing in this repository is governed by two.
+Academic and other non-commercial use stays free of charge, under the AGPL.
+
+Commercial licensing: Shogo Toda -- shogo.ip.che.256@gmail.com
+
+Ackermann Computing is the name Shogo Toda does business under; the
+licensor, under either license, is Shogo Toda.
+
+PATENTS
+
+This project is published rather than filed. The versions released under
+Apache-2.0 carry that licence's patent grant, and it cannot be withdrawn from
+them. The AGPL carries its own, in section 11: every contributor licenses
+their patent claims to every user of the version they contributed to.
+
+THIRD-PARTY CODE
+
+third_party/keepout/ is a vendored copy of KeepOut, by the same author. It
+keeps the licence it was vendored under, Apache-2.0, which is compatible with
+the AGPL; its LICENSE, NOTICE and manifest.json are beside it.
 
 WHAT IS NOT HERE, AND WHY
 

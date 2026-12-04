@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Turns a sweep into a proposal: which specification to use, and why.
 
 The sweep measures every variant. This decides which ones are worth handing

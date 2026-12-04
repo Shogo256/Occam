@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """py/folds.py must keep a group whole and compute statistics on train rows only.
 
     nix-shell --run 'python3 -m unittest -v tests/test_folds.py'

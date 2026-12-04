@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """How much of a library can a permeability dataset actually speak about?
 
 Coverage is a property of the descriptor ranges, not of any label, so nothing

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Formal charge as drawn, per ZINC22 charge slice. The measurement behind the
 retirement of the charge knob.
 

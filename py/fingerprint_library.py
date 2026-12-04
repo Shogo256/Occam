@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """ECFP8 parts for an unlabelled library, at a scale where the engine matters.
 
 py/fingerprints.py needs a label column, because every dataset it was written

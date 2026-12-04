@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """M3: does filtering on permeability before the expensive step pay off?
 
 The library is IMI-COMBINE rows carrying both labels. Gram-positive bacteria

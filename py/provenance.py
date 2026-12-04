@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """What a library actually is, and whether the request contradicts it.
 
 Written because a decisive input had no record and no guard. ZINC22 splits

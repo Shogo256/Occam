@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
 # occam -- the entry point the documentation has always named.
 #
 #     occam "256 distinct scaffolds from the cationic ZINC library,

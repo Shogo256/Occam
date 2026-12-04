@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Does the inclusion relation predict which direction of transfer fails?
 
 The claim in M4 section 3 came from one pair of datasets: GramNegAccum ->

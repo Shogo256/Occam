@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The display layer must stay in step with the registry.
 
 py/render.py holds the phrases a reader sees; py/knobs.py holds the settings a

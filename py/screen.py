@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Applies the permeability rules to a ZINC22 library, before any model runs.
 
 This is the step the whole ordering argument is about. The rules are the eNTRy

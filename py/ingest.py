@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Normalize raw tsv/csv files into parquet.
 
 Each input file is read as RFC 4180 records: a quoted field may contain the

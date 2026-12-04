@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """A count must reach one output from one place.
 
 This is contraindication 83, written as a test rather than as a sentence. The

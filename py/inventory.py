@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """What evidence is actually here, read from the files rather than remembered.
 
 Every feasibility verdict has to rest on this. A claim about what a dataset

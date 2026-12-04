@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 { pkgs ? import (fetchTarball {
     # Same revision the flake pins, so `nix-shell` and `nix develop` agree.
     # If the hash is rejected, nix prints the correct one: paste it here.

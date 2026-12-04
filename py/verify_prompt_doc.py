@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 # Every spelling README.md names, put through the parser it
 # documents. A document about how to write a prompt is wrong in the way that
 # matters if one of its rows does not parse.

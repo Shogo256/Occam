@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Occam, please cite it as below."
+title: "Occam"
+abstract: "A feasibility checkpoint for screens of accumulation in Gram-negative bacteria: which parts of a planned screen hold, which do not, and what to do about the parts that do not."
+type: software
+authors:
+  - family-names: "Toda"
+    given-names: "Shogo"
+    orcid: "https://orcid.org/0009-0009-0925-561X"
+version: "0.2.0"
+license: "AGPL-3.0-only"
+repository-code: "https://github.com/Shogo256/Occam"

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """SMILES -> descriptor columns and a Bemis-Murcko scaffold, computed once.
 
 Writes <out>/features.parquet with the nine descriptors, the binary label and

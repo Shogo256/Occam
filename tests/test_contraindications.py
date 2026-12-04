@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The contraindications that an assertion can be written for.
 
 HANDOFF.md section 7 marks each of 83 items with whether a test enforces

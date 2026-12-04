@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Evaluates many screening specifications in one pass over the library.
 
 This is the step that makes a proposal possible. Judging whether a different

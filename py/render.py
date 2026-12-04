@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """How a request and a verdict are said to a reader, as opposed to recorded.
 
 Everything here is presentation. The record written to data/work/ keeps the

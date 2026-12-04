@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Per-bulk processing: one pass of online logistic regression.
 //!
 //! The operator sees one bulk, updates the weights it inherited, and hands

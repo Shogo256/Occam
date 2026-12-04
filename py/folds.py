@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Scaffold-based k-fold splits over a features.parquet from py/descriptors.py.
 
 Why folds and not a single 8:1:1 split: with a small dataset one held-out

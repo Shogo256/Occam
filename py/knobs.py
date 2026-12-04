@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The knobs a screening specification can turn, and where each setting comes from.
 
 This is the registry a proposal is allowed to draw on. Every setting carries a

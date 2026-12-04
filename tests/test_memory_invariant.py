@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """M0 acceptance test: working memory must not depend on data volume.
 
 Builds the engine, ingests data/raw/, computes descriptors, scales the

@@ -87,6 +87,11 @@ github.com/Escoffier1156/Occam on 2026-10-17. `NOTICE` states why that licence
 was chosen: its explicit patent grant is how the decision not to file is
 stated in a form that binds.
 
+**RELICENSED at 0.2.0.** From 0.2.0 the project is AGPL-3.0-only or a
+commercial licence (`NOTICE`, `COMMERCIAL.md`). 0.1.0 and earlier stay under
+Apache-2.0, and the patent grant they carry cannot be withdrawn; the AGPL
+carries its own in section 11.
+
 ---
 
 ## 0.5 Inventory of the implementation (every file)
@@ -209,7 +214,7 @@ nix-shell --run 'cd engine && cargo test --release -- --test-threads=1'
 |---|---|
 | `HANDOFF.md` | this |
 | `README.md` | what the repository is, and **the request vocabulary, which is the parser's contract** |
-| `NOTICE` | why Apache-2.0, and which datasets are not shipped here and under whose terms |
+| `NOTICE` | the two licences (AGPL-3.0-only or commercial), the last Apache-2.0 commit, and which datasets are not shipped here and under whose terms |
 | `data/raw/*/manifest.json` | per dataset: the source, the licence, the checksums, what was measured from them, and how to fetch them |
 | `tests/fixtures/prompts/RECORD.md` | the recorded prompt runs and how to re-record them |
 
@@ -337,9 +342,10 @@ wears the same face as a pass.
 **RESOLVED, 2026-10-11.** This section used to carry a warning that KeepOut's
 licence was undeclared — upstream had no LICENSE file, so handing the bundle to
 anyone gave them no permission. It is declared now: Apache-2.0, `Copyright
-2025-2026 Shogo Toda`, the same licence and the same author as this
-repository, recorded in `third_party/keepout/manifest.json` and stated in
-`NOTICE`.
+2025-2026 Shogo Toda`, the same author as this repository, recorded in
+`third_party/keepout/manifest.json` and stated in `NOTICE`. (It was also the
+same licence until 0.2.0, when this repository moved to AGPL-3.0-only; the
+vendored copy stays Apache-2.0, which the AGPL is compatible with.)
 
 KeepOut wraps code in `# [LOCK]` or `// [LOCK]` and refuses a structural
 change. Formatting, comments and variable renames are ignored.
@@ -376,8 +382,12 @@ day and what a reader needs moved into `README.md` and this file.
 occam/
 ├── README.md              what this is, and the request vocabulary — the parser's contract
 ├── HANDOFF.md             this file
-├── NOTICE                 why Apache-2.0; what is not shipped, and under whose terms
-├── LICENSE                Apache-2.0
+├── NOTICE                 AGPL-3.0-only or commercial; what is not shipped, and under whose terms
+├── LICENSE                AGPL-3.0
+├── COMMERCIAL.md          who needs the commercial licence
+├── CONTRIBUTING.md        the grant that keeps both licences possible
+├── CITATION.cff
+├── CHANGELOG.md
 ├── Dockerfile             two stages; both bases pinned by digest
 ├── shell.nix              the nix environment (rust, python3 + rdkit/duckdb/pyarrow/sklearn/click/hypothesis)
 ├── flake.nix

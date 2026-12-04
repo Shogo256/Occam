@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 # Occam in a container.
 #
 # WHY A CONTAINER AND NOT A WHEEL
@@ -67,7 +68,7 @@ RUN cd engine \
 FROM docker.io/library/python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
 LABEL org.opencontainers.image.title="Occam"
 LABEL org.opencontainers.image.description="A screening feasibility checkpoint for Gram-negative accumulation: what holds, what does not, and what to do about the part that does not. It emits no molecules."
-LABEL org.opencontainers.image.licenses="Apache-2.0"
+LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/Shogo256/Occam"
 
 # Pinned to what shell.nix actually provides, read from the running
@@ -92,7 +93,7 @@ ARG OCCAM_VERSION=unknown
 RUN printf '%s\n' "$OCCAM_VERSION" > /occam/VERSION
 
 COPY py/ py/
-COPY occam LICENSE NOTICE ./
+COPY occam LICENSE NOTICE COMMERCIAL.md CONTRIBUTING.md CITATION.cff ./
 COPY HANDOFF.md ./
 COPY tests/ tests/
 COPY third_party/ third_party/

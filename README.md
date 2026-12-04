@@ -1,5 +1,7 @@
 # Occam
 
+[![License](https://img.shields.io/badge/License-AGPL%203.0%20%2F%20commercial-blue.svg)](NOTICE)
+
 A feasibility checkpoint for screens of accumulation in Gram-negative
 bacteria. You state the screen you are planning; it answers which parts of it
 hold, which do not, and what to do about the parts that do not.
@@ -510,5 +512,11 @@ boundary rather than recorded strings to compare against is above it.
 
 ## Licence
 
-Apache-2.0 — see [`LICENSE`](LICENSE). [`NOTICE`](NOTICE) says why that
-licence, which datasets are not shipped here, and under whose terms.
+AGPL-3.0-only, or a commercial licence for products and services that cannot
+meet the AGPL — see [`LICENSE`](LICENSE) and [`COMMERCIAL.md`](COMMERCIAL.md).
+Academic and other non-commercial use stays free of charge, as it has been.
+Version 0.1.0 and earlier remain under Apache-2.0. [`NOTICE`](NOTICE) says
+which commit that is, which datasets are not shipped here, and under whose
+terms. Contributions are taken on the terms in
+[`CONTRIBUTING.md`](CONTRIBUTING.md); to cite Occam, see
+[`CITATION.cff`](CITATION.cff).

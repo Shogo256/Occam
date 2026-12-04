@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Measure each model on its own before any pipeline is built.
 
 The order experiment is only meaningful if its two parts work. Assembling

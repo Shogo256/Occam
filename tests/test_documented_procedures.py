@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """What the repository says to do, the suite does.
 
 FOUR OF ONE DAY'S FAULTS WERE THE SAME FAULT

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The shared SMILES parser: what it repairs, and what it must leave alone.
 
 Two of these tests exist because the repair was nearly shipped without them.

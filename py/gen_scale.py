@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Build scaled inputs by concatenating one parquet file with itself n times.
 
 Only the volume changes; the content is not interpreted. The output for factor

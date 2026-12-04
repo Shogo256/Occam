@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """AUC over several scaffold splits. Numbers only; no model lives here.
 
 Descriptors are computed once; each seed then only redraws the 8:1:1 split via

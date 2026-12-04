@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Fixed-size carry state.
 //!
 //! Carry is the only value that survives between operators.

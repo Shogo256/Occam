@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """ZINC22 tranche (.smi.gz) -> parquet parts, one row group per part.
 
 The library is unmeasured, so there is no label: this writes structures only.

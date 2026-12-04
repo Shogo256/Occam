@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """One command: a request in, a proposal out.
 
     occam "256 distinct scaffolds from the neutral ZINC library, MW under 450,

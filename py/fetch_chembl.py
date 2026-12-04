@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Fetch ChEMBL activities for one source into data/raw/.
 
 The ChEMBL REST API returns HTTP 500 on about five requests in six, regardless

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """GramNegAccum accumulation tables -> parquet, with tertile labels.
 
 Richter et al. report accumulation in nmol per 10^12 CFU for compounds dosed

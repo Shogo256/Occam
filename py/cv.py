@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Repeated k-fold cross-validation, pooling predictions across folds.
 
 Each repeat tests every molecule exactly once, so one AUC is computed from the

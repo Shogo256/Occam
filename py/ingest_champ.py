@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """CHAMP accumulation xlsx -> parquet, with tertile labels.
 
 The CHAMP workbook stores MFI fold change over untreated. Fluorescence is

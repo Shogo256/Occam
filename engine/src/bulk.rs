@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Bulk reader: yields one bulk at a time and never holds two.
 //!
 //! A bulk is a block of rows from a descriptor part written by

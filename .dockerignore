@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 # Everything under data/work/ except the five the image ships; the Dockerfile
 # names those explicitly. The rest is 2.8 GB of derived artefacts and test
 # scaffolding, and the ZINC slices, which the image must not carry.

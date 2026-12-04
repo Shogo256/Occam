@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """User-supplied exploratory conditions, and the fence around them.
 
 Buehler (Reymond group) asked for user-defined thresholds like logP and TPSA,

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Does falling outside the applicability domain actually make a molecule
 harder to predict?
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """SMILES -> Morgan fingerprint columns, for the binding model.
 
 Nine physicochemical numbers describe how bulky, polar and greasy a molecule

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """One SMILES parser for every module, so dialects cannot diverge silently.
 
 External datasets write SMILES in dialects RDKit reads differently from what

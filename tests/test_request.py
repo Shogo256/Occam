@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The reading of a request, where refusing is the behaviour under test.
 
 The parser's value is that it does not guess. Two ways of not guessing are

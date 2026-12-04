@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """How much measurement would make an out-of-domain set answerable.
 
     python3 py/what_to_measure.py --survivors data/work/survivors.json

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Can this evidence answer this question, and if not, what is missing?
 
 The point of putting this before a run rather than after it. Every verdict

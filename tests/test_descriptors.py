@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """py/descriptors.py must stay flat in memory and split scaffolds cleanly.
 
     nix-shell --run 'python3 -m unittest -v tests/test_descriptors.py'

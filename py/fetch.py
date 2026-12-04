@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """One command for the data: fetch what the manifests declare, then ingest it.
 
     python3 py/fetch.py              the four measured sets, about 18 MB

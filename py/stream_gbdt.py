@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Histogram gradient boosting that never holds the dataset.
 
 Why this exists: Occam's 54-dimension linear model sits 0.0540 AUC below

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The invariants must survive edits that look like improvements.
 
 Three properties hold this project up, and a change that breaks one is

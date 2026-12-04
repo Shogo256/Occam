@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """py/ingest.py must keep every valid RFC 4180 record and count what it drops.
 
     nix-shell --run 'python3 -m unittest -v tests/test_ingest.py'

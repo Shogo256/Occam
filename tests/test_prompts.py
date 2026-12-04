@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The prompts, as a regression.
 
 A set of requests is run in order, repeatedly, through every day of changes.

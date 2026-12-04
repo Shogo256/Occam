@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """The third eNTRy condition, which this pipeline had been leaving out.
 
 Richter et al. 2017 state three conditions for accumulation in E. coli: an

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """IMI-COMBINE bioassay tsv -> parquet, keeping rows labelled on both axes.
 
 Gram-positive bacteria have no outer membrane, so activity there stands in for

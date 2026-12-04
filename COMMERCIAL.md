@@ -38,5 +38,6 @@ Occam's to license: each keeps its own terms, recorded in its manifest under
 
 ## Contact
 
-Shogo Toda, Ackermann Computing — shogo.ip.che.256@gmail.com. Say who you
-are, what you would build with Occam, and how it would be shipped or offered.
+Shogo Toda, Ackermann Computing — ackermanncomputing.license@gmail.com. Say
+who you are, what you would build with Occam, and how it would be shipped or
+offered.
